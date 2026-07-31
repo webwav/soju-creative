@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="SOJU Creative — two creative brains making content, websites, edits, and visual worlds from South Jakarta." />
     <title>SOJU Creative — Portfolio</title>
+    <link rel="preload" as="image" href="./assets/icon-instagram-web.webp" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -12,45 +13,45 @@
       <div class="phone-frame" aria-label="Soju Creative Team portfolio in a 320 by 480 pixel original iPhone-style screen">
         <div class="phone-speaker" aria-hidden="true"></div>
         <div class="phone-screen">
-          <video class="phone-wallpaper" autoplay muted loop playsinline preload="metadata" aria-label="Animated Y2K Soju wallpaper">
-            <source src="./assets/y2k-mobile-wallpaper-web.mp4" type="video/mp4" />
+          <video class="phone-wallpaper" muted loop playsinline preload="none" poster="./assets/wallpaper-poster.jpg" aria-label="Animated Y2K Soju wallpaper">
+            <source data-src="./assets/y2k-mobile-wallpaper-lite.mp4" type="video/mp4" />
           </video>
           <div class="phone-status" aria-label="Phone status bar">
             <span class="phone-carrier"><i aria-hidden="true"></i> SOJU</span>
             <span id="phone-clock">9:42 AM</span>
-            <span class="phone-battery" aria-label="Battery full"><i></i></span>
+            <span class="phone-battery" role="img" aria-label="Battery full"><i></i></span>
           </div>
       <section class="desktop-apps" aria-label="Soju Creative Team portfolio apps">
         <button class="desktop-app desktop-app-about" data-view="readme">
-          <span class="desktop-app-media media-logo"><img src="./assets/soju-pixel-logo.png" alt="SOJU Creative Team pixel logo" /></span>
+          <span class="desktop-app-media media-logo"><img src="./assets/icon-soju-web.webp" width="128" height="128" decoding="async" alt="SOJU Creative Team pixel logo" /></span>
           <strong>About SOJU</strong>
         </button>
         <button class="desktop-app desktop-app-work" data-view="services">
-          <span class="desktop-app-media hires-icon" aria-hidden="true"><img src="./assets/icon-photos-2007.png" alt="" /></span>
+          <span class="desktop-app-media hires-icon" aria-hidden="true"><img src="./assets/icon-photos-web.webp" width="128" height="128" decoding="async" alt="" /></span>
           <strong>Content</strong>
         </button>
         <button class="desktop-app desktop-app-accounts" data-view="work">
-          <span class="desktop-app-media hires-icon" aria-hidden="true"><img src="./assets/icon-safari-2007.png" alt="" /></span>
+          <span class="desktop-app-media hires-icon" aria-hidden="true"><img src="./assets/icon-safari-web.webp" width="128" height="128" decoding="async" alt="" /></span>
           <strong>Websites</strong>
         </button>
         <button class="desktop-app desktop-app-reel" data-view="tools">
-          <span class="desktop-app-media hires-icon" aria-hidden="true"><img src="./assets/icon-app-store-2007.png" alt="" /></span>
+          <span class="desktop-app-media hires-icon" aria-hidden="true"><img src="./assets/icon-appstore-web.webp" width="128" height="128" decoding="async" alt="" /></span>
           <strong>Tools</strong>
         </button>
         <button class="desktop-app desktop-app-services" data-view="qualifications">
-          <span class="desktop-app-media hires-icon" aria-hidden="true"><img src="./assets/icon-stocks-2007.png" alt="" /></span>
+          <span class="desktop-app-media hires-icon" aria-hidden="true"><img src="./assets/icon-stocks-web.webp" width="128" height="128" decoding="async" alt="" /></span>
           <strong>Why SOJU</strong>
         </button>
         <button class="desktop-app desktop-app-team" data-view="pricing">
-          <span class="desktop-app-media hires-icon" aria-hidden="true"><img src="./assets/icon-calculator-2007-tight.png" alt="" /></span>
+          <span class="desktop-app-media hires-icon" aria-hidden="true"><img src="./assets/icon-calculator-web.webp" width="128" height="128" decoding="async" alt="" /></span>
           <strong>Pricing</strong>
         </button>
         <button class="desktop-app desktop-app-contact" data-view="instagram">
-          <span class="desktop-app-media instagram-current"><img src="./assets/icon-instagram-current-cropped.png" alt="Current Instagram app icon" /></span>
+          <span class="desktop-app-media instagram-current"><img src="./assets/icon-instagram-web.webp" width="128" height="128" decoding="async" fetchpriority="high" alt="Current Instagram app icon" /></span>
           <strong>Instagram</strong>
         </button>
         <button class="desktop-app desktop-app-readme" data-view="clock">
-          <span class="desktop-app-media hires-icon" aria-hidden="true"><img src="./assets/icon-clock-2007.png" alt="" /></span>
+          <span class="desktop-app-media hires-icon" aria-hidden="true"><img src="./assets/icon-clock-web.webp" width="128" height="128" decoding="async" alt="" /></span>
           <strong>Clock</strong>
         </button>
       </section>
@@ -71,10 +72,10 @@
       </section>
 
       <div class="dock" aria-label="Phone dock">
-        <a class="dock-app dock-call" href="https://wa.me/6285117695184" target="_blank" rel="noreferrer" aria-label="Chat with SOJU on WhatsApp"><span class="dock-face hires-icon" aria-hidden="true"><img src="./assets/icon-phone-2007.png" alt="" /></span><strong>Call</strong></a>
-        <a class="dock-app dock-mail" href="mailto:djsharonxu@gmail.com" aria-label="Email SOJU at djsharonxu@gmail.com"><span class="dock-face hires-icon" aria-hidden="true"><img src="./assets/icon-mail-2007.png" alt="" /></span><strong>Mail</strong></a>
-        <button class="dock-app dock-clock" data-view="clock" aria-label="Clock"><span class="dock-face hires-icon" aria-hidden="true"><img src="./assets/icon-clock-2007.png" alt="" /></span><strong>Clock</strong></button>
-        <button class="dock-app dock-settings" data-view="settings" aria-label="Settings"><span class="dock-face hires-icon" aria-hidden="true"><img src="./assets/icon-settings-2007-tight.png" alt="" /></span><strong>Settings</strong></button>
+        <a class="dock-app dock-call" href="https://wa.me/6285117695184" target="_blank" rel="noreferrer" aria-label="Call SOJU on WhatsApp"><span class="dock-face hires-icon" aria-hidden="true"><img src="./assets/icon-phone-web.webp" width="128" height="128" decoding="async" alt="" /></span><strong>Call</strong></a>
+        <a class="dock-app dock-mail" href="mailto:djsharonxu@gmail.com" aria-label="Mail SOJU at djsharonxu@gmail.com"><span class="dock-face hires-icon" aria-hidden="true"><img src="./assets/icon-mail-web.webp" width="128" height="128" decoding="async" alt="" /></span><strong>Mail</strong></a>
+        <button class="dock-app dock-clock" data-view="clock" aria-label="Clock"><span class="dock-face hires-icon" aria-hidden="true"><img src="./assets/icon-clock-web.webp" width="128" height="128" decoding="async" alt="" /></span><strong>Clock</strong></button>
+        <button class="dock-app dock-settings" data-view="settings" aria-label="Settings"><span class="dock-face hires-icon" aria-hidden="true"><img src="./assets/icon-settings-web.webp" width="128" height="128" decoding="async" alt="" /></span><strong>Settings</strong></button>
       </div>
         </div>
         <div class="phone-home-button" aria-hidden="true"></div>

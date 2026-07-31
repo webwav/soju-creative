@@ -8,7 +8,8 @@ const projects = [
     role: "creative direction / web design / build",
     brief: "Create a clear, modern online presence that translates the business into an easy digital experience.",
     deliverables: "Responsive website, visual system, page structure, and launch-ready build.",
-    video: "./assets/website-aeline.mp4"
+    video: "./assets/website-aeline.mp4",
+    poster: "./assets/poster-aeline.jpg"
   },
   {
     id: "spheralive",
@@ -19,7 +20,8 @@ const projects = [
     role: "creative direction / web design / build",
     brief: "Turn the business proposition into a digital experience that feels focused, credible, and easy to explore.",
     deliverables: "Responsive website, content structure, visual direction, and production build.",
-    video: "./assets/website-spheralive.mp4"
+    video: "./assets/website-spheralive.mp4",
+    poster: "./assets/poster-spheralive.jpg"
   },
   {
     id: "xora",
@@ -31,6 +33,7 @@ const projects = [
     brief: "Create an artist website that feels distinctive while keeping music, profile, and booking information easy to find.",
     deliverables: "One-page portfolio, responsive layout, artist profile, and external links.",
     video: "./assets/website-xora.mp4",
+    poster: "./assets/poster-xora.jpg",
     url: "https://webwav.github.io/xora/"
   },
   {
@@ -43,6 +46,7 @@ const projects = [
     brief: "Build a memorable digital home for the artist while keeping the experience fast, visual, and booking-friendly.",
     deliverables: "One-page portfolio, responsive layout, media sections, and contact links.",
     video: "./assets/website-sharonxu.mp4",
+    poster: "./assets/poster-sharonxu.jpg",
     url: "https://sharonxu-wav.github.io/djsharonxu/"
   }
 ];
@@ -57,6 +61,8 @@ const windowTitle = document.querySelector("#window-title");
 const pathLabel = document.querySelector("#toolbar-path-label");
 const itemCount = document.querySelector("#item-count");
 const phoneClock = document.querySelector("#phone-clock");
+const phoneWallpaper = document.querySelector(".phone-wallpaper");
+const phoneWallpaperSource = phoneWallpaper?.querySelector("source[data-src]");
 const dialog = document.querySelector(".finder-window");
 const history = ["overview"];
 
@@ -81,7 +87,7 @@ function render(view = "overview", push = true) {
     windowTitle.textContent = "Websites";
     pathLabel.textContent = "Websites";
     itemCount.textContent = `${projects.length} sites · zero templates`;
-    content.innerHTML = `<h2 class="panel-heading">Websites that understood the assignment.</h2><p class="finder-copy">Business, personal brand, or DJ portfolio—we build digital homes with actual personality. Scroll, press play, and see the receipts.</p><div class="website-video-stack">${projects.map((project) => `<article class="website-video-card"><video controls playsinline preload="metadata" src="${project.video}" aria-label="${project.title} website walkthrough"></video><div><span>${project.type}</span><strong>${project.title}</strong></div></article>`).join("")}</div>`;
+    content.innerHTML = `<h2 class="panel-heading">Websites that understood the assignment.</h2><p class="finder-copy">Business, personal brand, or DJ portfolio—we build digital homes with actual personality. Scroll, press play, and see the receipts.</p><div class="website-video-stack">${projects.map((project) => `<article class="website-video-card"><video controls playsinline preload="none" poster="${project.poster}" src="${project.video}" aria-label="${project.title} website walkthrough"></video><div><span>${project.type}</span><strong>${project.title}</strong></div></article>`).join("")}</div>`;
   } else if (view === "reel") {
     windowTitle.textContent = "Soju Reel";
     pathLabel.textContent = "Soju Reel";
@@ -210,3 +216,17 @@ updateClock();
 setInterval(updateClock, 30000);
 render("overview", false);
 dialog.classList.add("is-hidden");
+
+function startWallpaper() {
+  if (!phoneWallpaper || !phoneWallpaperSource || phoneWallpaperSource.src) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saveData = navigator.connection?.saveData;
+  if (reducedMotion || saveData) return;
+  phoneWallpaperSource.src = phoneWallpaperSource.dataset.src;
+  phoneWallpaper.load();
+  phoneWallpaper.play().catch(() => {});
+}
+
+window.addEventListener("load", () => {
+  window.setTimeout(startWallpaper, 1800);
+}, { once: true });
