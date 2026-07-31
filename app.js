@@ -56,6 +56,14 @@ const accounts = [
   { id: "dewha", title: "Dewha", type: "beauty / skincare / makeup", image: "./assets/soju-git-media/17_backstage-CSz6Zdqw.jpg", description: "Beauty-first social content, product storytelling, and campaign concepts for skincare-infused makeup." }
 ];
 
+const socialIdeas = [
+  { title: "Creative reel idea 1", url: "https://www.instagram.com/reel/DaVAJ-iB5PD/", poster: "./assets/instagram-reel-1.jpg", video: "./assets/instagram-reel-1.mp4" },
+  { title: "Creative reel idea 2", url: "https://www.instagram.com/reel/DbTBlGFzdvU/", poster: "./assets/instagram-reel-2.jpg", video: "./assets/instagram-reel-2.mp4" },
+  { title: "Creative post idea 3", url: "https://www.instagram.com/p/DYRtR1sRhH1/", poster: "./assets/instagram-reel-3.jpg", video: "./assets/instagram-reel-3.mp4" },
+  { title: "Creative reel idea 4", url: "https://www.instagram.com/reel/DXy1ovTBwEg/", poster: "./assets/instagram-reel-4.jpg" },
+  { title: "Creative reel idea 5", url: "https://www.instagram.com/reel/DZCrEzMBwNO/", poster: "./assets/instagram-reel-5.jpg", video: "./assets/instagram-reel-5.mp4" }
+];
+
 const content = document.querySelector("#finder-content");
 const windowTitle = document.querySelector("#window-title");
 const pathLabel = document.querySelector("#toolbar-path-label");
@@ -68,6 +76,13 @@ const history = ["overview"];
 
 function appIcon(project) {
   return `<button class="app-icon" type="button" data-project="${project.id}"><span class="app-image"><img src="${project.image}" alt="${project.title} placeholder" /></span><strong>${project.title}</strong><small>${project.type}</small></button>`;
+}
+
+function socialIdeaCard(idea) {
+  if (idea.video) {
+    return `<article class="instagram-reel-card"><video class="instagram-native-video" controls playsinline preload="none" poster="${idea.poster}" aria-label="${idea.title}"><source src="${idea.video}" type="video/mp4" /></video><a href="${idea.url}" target="_blank" rel="noreferrer" aria-label="Open ${idea.title} on Instagram">Instagram ↗</a></article>`;
+  }
+  return `<a class="instagram-reel-card instagram-reel-link" href="${idea.url}" target="_blank" rel="noreferrer" aria-label="Watch ${idea.title} on Instagram"><span class="instagram-reel-media"><img src="${idea.poster}" width="360" height="640" decoding="async" alt="${idea.title} preview" /></span><strong>Watch on Instagram ↗</strong></a>`;
 }
 
 function render(view = "overview", push = true) {
@@ -96,8 +111,8 @@ function render(view = "overview", push = true) {
   } else if (view === "services") {
     windowTitle.textContent = "Content";
     pathLabel.textContent = "Content";
-    itemCount.textContent = "4 boards · 5 social embeds";
-    content.innerHTML = `<h2 class="panel-heading">From concept to “wait, send me that.”</h2><p class="finder-copy">We build social-first content systems that keep your brand consistent, culturally tapped in, and ready to post everywhere. Pretty, strategic, and made to stop the scroll.</p><h3 class="content-section-heading">Moodboards before the magic</h3><div class="moodboard-grid"><article class="moodboard-card"><img src="./assets/concept-moodboard-fashion.png" alt="Fashion and beauty campaign concept moodboard featuring Asian models" /><div><strong>Fashion + Beauty</strong><span>Visual direction</span></div></article><article class="moodboard-card"><img src="./assets/concept-moodboard-activewear.png" alt="Activewear and streetwear campaign concept moodboard featuring Asian models" /><div><strong>Activewear + Streetwear</strong><span>Visual direction</span></div></article></div><h3 class="content-section-heading">Brands we’ve cooked for</h3><div class="moodboard-grid"><article class="moodboard-card"><img src="./assets/past-client-dewha.png" alt="Dewha social media content grid" /><div><strong>Dewha</strong><span>Past client</span></div></article><article class="moodboard-card"><img src="./assets/past-client-showty.png" alt="Showty social media content grid" /><div><strong>Showty</strong><span>Past client</span></div></article></div><h3 class="content-section-heading">Ideas with replay value</h3><div class="instagram-reel-grid"><iframe src="https://www.instagram.com/reel/DaVAJ-iB5PD/embed/" title="SOJU creative reel idea 1" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><iframe src="https://www.instagram.com/reel/DbTBlGFzdvU/embed/" title="SOJU creative reel idea 2" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><iframe src="https://www.instagram.com/p/DYRtR1sRhH1/embed/" title="SOJU creative social post idea 3" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><iframe src="https://www.instagram.com/reel/DXy1ovTBwEg/embed/" title="SOJU creative reel idea 4" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><iframe src="https://www.instagram.com/reel/DZCrEzMBwNO/embed/" title="SOJU creative reel idea 5" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><h3 class="content-section-heading">How we make it happen</h3><div class="panel-list"><div class="panel-row"><strong>Planning</strong><span>Content pillars, calendars, references, and big-idea energy.</span></div><div class="panel-row"><strong>Production</strong><span>Reels, TikToks, Stories, carousels, and campaign assets.</span></div><div class="panel-row"><strong>Editing</strong><span>Pacing, captions, sound, transitions, color—the whole sauce.</span></div><div class="panel-row"><strong>Publishing</strong><span>Platform-ready exports, copy coordination, and keeping the account alive and consistent.</span></div></div>`;
+    itemCount.textContent = "4 boards · 5 social ideas";
+    content.innerHTML = `<h2 class="panel-heading">From concept to “wait, send me that.”</h2><p class="finder-copy">We build social-first content systems that keep your brand consistent, culturally tapped in, and ready to post everywhere. Pretty, strategic, and made to stop the scroll.</p><h3 class="content-section-heading">Moodboards before the magic</h3><div class="moodboard-grid"><article class="moodboard-card"><img src="./assets/concept-moodboard-fashion.png" alt="Fashion and beauty campaign concept moodboard featuring Asian models" /><div><strong>Fashion + Beauty</strong><span>Visual direction</span></div></article><article class="moodboard-card"><img src="./assets/concept-moodboard-activewear.png" alt="Activewear and streetwear campaign concept moodboard featuring Asian models" /><div><strong>Activewear + Streetwear</strong><span>Visual direction</span></div></article></div><h3 class="content-section-heading">Brands we’ve cooked for</h3><div class="moodboard-grid"><article class="moodboard-card"><img src="./assets/past-client-dewha.png" alt="Dewha social media content grid" /><div><strong>Dewha</strong><span>Past client</span></div></article><article class="moodboard-card"><img src="./assets/past-client-showty.png" alt="Showty social media content grid" /><div><strong>Showty</strong><span>Past client</span></div></article></div><h3 class="content-section-heading">Ideas with replay value</h3><div class="instagram-reel-grid">${socialIdeas.map(socialIdeaCard).join("")}</div><h3 class="content-section-heading">How we make it happen</h3><div class="panel-list"><div class="panel-row"><strong>Planning</strong><span>Content pillars, calendars, references, and big-idea energy.</span></div><div class="panel-row"><strong>Production</strong><span>Reels, TikToks, Stories, carousels, and campaign assets.</span></div><div class="panel-row"><strong>Editing</strong><span>Pacing, captions, sound, transitions, color—the whole sauce.</span></div><div class="panel-row"><strong>Publishing</strong><span>Platform-ready exports, copy coordination, and keeping the account alive and consistent.</span></div></div>`;
   } else if (view === "tools") {
     windowTitle.textContent = "Tools";
     pathLabel.textContent = "Tools";
@@ -203,6 +218,13 @@ document.querySelector("[data-view='back']")?.addEventListener("click", () => {
 document.querySelector(".control.close")?.addEventListener("click", () => { document.querySelector(".finder-window").classList.toggle("is-hidden"); });
 document.querySelector(".control.minimize")?.addEventListener("click", () => { document.querySelector(".finder-window").classList.toggle("is-minimized"); });
 document.querySelector(".control.zoom")?.addEventListener("click", () => { document.querySelector(".finder-window").classList.toggle("is-zoomed"); });
+
+content.addEventListener("play", (event) => {
+  if (!event.target.matches(".instagram-native-video")) return;
+  content.querySelectorAll(".instagram-native-video").forEach((video) => {
+    if (video !== event.target) video.pause();
+  });
+}, true);
 
 function updateClock() {
   const now = new Date();

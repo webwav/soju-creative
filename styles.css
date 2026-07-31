@@ -162,7 +162,13 @@ button { font: inherit; cursor: pointer; }
 .website-video-card strong { color: #244d71; font-size: 14px; }
 .website-video-card a { color: #1c568a; font-size: 10px; }
 .instagram-reel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.instagram-reel-grid iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 1px solid rgba(55,103,156,.3); border-radius: 7px; background: #fff; }
+.instagram-reel-card { min-width: 0; overflow: hidden; border: 1px solid rgba(55,103,156,.3); border-radius: 7px; background: #0a0b0e; box-shadow: 0 3px 9px rgba(36,67,98,.16); }
+.instagram-native-video, .instagram-reel-media { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; background: #05070a; object-fit: cover; }
+.instagram-native-video { height: auto; }
+.instagram-reel-card > a, .instagram-reel-link > strong { display: block; padding: 7px 8px; color: #244d71; background: rgba(237,247,255,.96); font: 700 9px Helvetica, Arial, sans-serif; text-align: center; }
+.instagram-reel-link { color: inherit; }
+.instagram-reel-media { position: relative; }
+.instagram-reel-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .desktop-sticker { position: absolute; z-index: 2; color: rgba(255,255,255,.65); font: 10px/1.45 var(--mono); letter-spacing: .07em; text-transform: uppercase; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
 .sticker-one { bottom: 105px; left: 30px; }
