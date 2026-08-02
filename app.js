@@ -64,6 +64,27 @@ const socialIdeas = [
   { title: "Creative reel idea 5", url: "https://www.instagram.com/reel/DZCrEzMBwNO/", poster: "./assets/instagram-reel-5.jpg", video: "./assets/instagram-reel-5.mp4" }
 ];
 
+const vfxWork = [
+  {
+    title: "Yadea Osta",
+    type: "3D VFX · product film",
+    video: "./assets/vfx-yadea-osta.mp4",
+    poster: "./assets/vfx-yadea-osta-poster.jpg"
+  },
+  {
+    title: "GARUDAKU",
+    type: "3D VFX · cinematic film",
+    video: "./assets/vfx-garudaku.mp4",
+    poster: "./assets/vfx-garudaku-poster.jpg"
+  },
+  {
+    title: "Oxygen id",
+    type: "3D VFX · commercial film",
+    youtubeId: "oX5nMJhWZ4I",
+    url: "https://youtu.be/oX5nMJhWZ4I"
+  }
+];
+
 const content = document.querySelector("#finder-content");
 const windowTitle = document.querySelector("#window-title");
 const pathLabel = document.querySelector("#toolbar-path-label");
@@ -83,6 +104,14 @@ function socialIdeaCard(idea) {
     return `<article class="instagram-reel-card"><video class="instagram-native-video" controls playsinline preload="none" poster="${idea.poster}" aria-label="${idea.title}"><source src="${idea.video}" type="video/mp4" /></video><a href="${idea.url}" target="_blank" rel="noreferrer" aria-label="Open ${idea.title} on Instagram">Instagram ↗</a></article>`;
   }
   return `<a class="instagram-reel-card instagram-reel-link" href="${idea.url}" target="_blank" rel="noreferrer" aria-label="Watch ${idea.title} on Instagram"><span class="instagram-reel-media"><img src="${idea.poster}" width="360" height="640" decoding="async" alt="${idea.title} preview" /></span><strong>Watch on Instagram ↗</strong></a>`;
+}
+
+function vfxWorkCard(item) {
+  const media = item.youtubeId
+    ? `<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${item.youtubeId}?rel=0" title="${item.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+    : `<video class="portfolio-native-video" controls playsinline preload="none" poster="${item.poster}" aria-label="${item.title} ${item.type}"><source src="${item.video}" type="video/mp4" /></video>`;
+  const link = item.url ? `<a href="${item.url}" target="_blank" rel="noreferrer" aria-label="Open ${item.title} on YouTube">YouTube ↗</a>` : "";
+  return `<article class="website-video-card vfx-card">${media}<div><span>${item.type}</span><strong>${item.title}</strong>${link}</div></article>`;
 }
 
 function render(view = "overview", push = true) {
@@ -111,8 +140,8 @@ function render(view = "overview", push = true) {
   } else if (view === "services") {
     windowTitle.textContent = "Content";
     pathLabel.textContent = "Content";
-    itemCount.textContent = "4 boards · 5 social ideas";
-    content.innerHTML = `<h2 class="panel-heading">From concept to “wait, send me that.”</h2><p class="finder-copy">We build social-first content systems that keep your brand consistent, culturally tapped in, and ready to post everywhere. Pretty, strategic, and made to stop the scroll.</p><h3 class="content-section-heading">Moodboards before the magic</h3><div class="moodboard-grid"><article class="moodboard-card"><img src="./assets/concept-moodboard-fashion.png" alt="Fashion and beauty campaign concept moodboard featuring Asian models" /><div><strong>Fashion + Beauty</strong><span>Visual direction</span></div></article><article class="moodboard-card"><img src="./assets/concept-moodboard-activewear.png" alt="Activewear and streetwear campaign concept moodboard featuring Asian models" /><div><strong>Activewear + Streetwear</strong><span>Visual direction</span></div></article></div><h3 class="content-section-heading">Brands we’ve cooked for</h3><div class="moodboard-grid"><article class="moodboard-card"><img src="./assets/past-client-dewha.png" alt="Dewha social media content grid" /><div><strong>Dewha</strong><span>Past client</span></div></article><article class="moodboard-card"><img src="./assets/past-client-showty.png" alt="Showty social media content grid" /><div><strong>Showty</strong><span>Past client</span></div></article></div><h3 class="content-section-heading">Ideas with replay value</h3><div class="instagram-reel-grid">${socialIdeas.map(socialIdeaCard).join("")}</div><h3 class="content-section-heading">How we make it happen</h3><div class="panel-list"><div class="panel-row"><strong>Planning</strong><span>Content pillars, calendars, references, and big-idea energy.</span></div><div class="panel-row"><strong>Production</strong><span>Reels, TikToks, Stories, carousels, and campaign assets.</span></div><div class="panel-row"><strong>Editing</strong><span>Pacing, captions, sound, transitions, color—the whole sauce.</span></div><div class="panel-row"><strong>Publishing</strong><span>Platform-ready exports, copy coordination, and keeping the account alive and consistent.</span></div></div>`;
+    itemCount.textContent = "4 boards · 3 VFX films · 5 social ideas";
+    content.innerHTML = `<h2 class="panel-heading">From concept to “wait, send me that.”</h2><p class="finder-copy">We build social-first content systems that keep your brand consistent, culturally tapped in, and ready to post everywhere. Pretty, strategic, and made to stop the scroll.</p><h3 class="content-section-heading">Moodboards before the magic</h3><div class="moodboard-grid"><article class="moodboard-card"><img src="./assets/concept-moodboard-fashion.png" alt="Fashion and beauty campaign concept moodboard featuring Asian models" /><div><strong>Fashion + Beauty</strong><span>Visual direction</span></div></article><article class="moodboard-card"><img src="./assets/concept-moodboard-activewear.png" alt="Activewear and streetwear campaign concept moodboard featuring Asian models" /><div><strong>Activewear + Streetwear</strong><span>Visual direction</span></div></article></div><h3 class="content-section-heading">Brands we’ve cooked for</h3><div class="moodboard-grid"><article class="moodboard-card"><img src="./assets/past-client-dewha.png" alt="Dewha social media content grid" /><div><strong>Dewha</strong><span>Past client</span></div></article><article class="moodboard-card"><img src="./assets/past-client-showty.png" alt="Showty social media content grid" /><div><strong>Showty</strong><span>Past client</span></div></article></div><h4 class="portfolio-subheading">3D VFX</h4><div class="website-video-stack vfx-work-stack">${vfxWork.map(vfxWorkCard).join("")}</div><h3 class="content-section-heading">Ideas with replay value</h3><div class="instagram-reel-grid">${socialIdeas.map(socialIdeaCard).join("")}</div><h3 class="content-section-heading">How we make it happen</h3><div class="panel-list"><div class="panel-row"><strong>Planning</strong><span>Content pillars, calendars, references, and big-idea energy.</span></div><div class="panel-row"><strong>Production</strong><span>Reels, TikToks, Stories, carousels, and campaign assets.</span></div><div class="panel-row"><strong>Editing</strong><span>Pacing, captions, sound, transitions, color—the whole sauce.</span></div><div class="panel-row"><strong>Publishing</strong><span>Platform-ready exports, copy coordination, and keeping the account alive and consistent.</span></div></div>`;
   } else if (view === "tools") {
     windowTitle.textContent = "Tools";
     pathLabel.textContent = "Tools";
@@ -220,8 +249,8 @@ document.querySelector(".control.minimize")?.addEventListener("click", () => { d
 document.querySelector(".control.zoom")?.addEventListener("click", () => { document.querySelector(".finder-window").classList.toggle("is-zoomed"); });
 
 content.addEventListener("play", (event) => {
-  if (!event.target.matches(".instagram-native-video")) return;
-  content.querySelectorAll(".instagram-native-video").forEach((video) => {
+  if (!event.target.matches(".instagram-native-video, .portfolio-native-video")) return;
+  content.querySelectorAll(".instagram-native-video, .portfolio-native-video").forEach((video) => {
     if (video !== event.target) video.pause();
   });
 }, true);
